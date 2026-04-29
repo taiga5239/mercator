@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Избранное{% endblock %}
+
+{% block content %}
+<div class="favorites-page">
+    <h1 class="page-title">Избранное</h1>
+    
+    {% if favorites %}
+        <div class="favorites-items">
+            {% for idx, item in enumerate(favorites) %}
+            <div class="favorite-item">
+                <div class="favorite-item-image">
+                    <img src="{{ item.img }}" alt="{{ item.name }}">
+                </div>
+                <div class="favorite-item-info">
+                    <div class="favorite-item-name">{{ item.name }}</div>
+                    <a href="{{ url_for('remove_from_favorites', item_index=idx) }}" class="favorite-remove-btn">Удалить</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-message">
+            <p>В избранном пусто</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

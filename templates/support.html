@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Поддержка{% endblock %}
+
+{% block content %}
+<div class="support-page">
+    <div class="support-container">
+        <h1 class="page-title">Поддержка</h1>
+        
+        {% if submitted %}
+        <div class="empty-message">
+            <p>Ваше обращение принято. Ожидайте ответа!</p>
+        </div>
+        {% else %}
+        <form method="POST">
+            {{ form.hidden_tag() }}
+            <div class="form-group">
+                {{ form.message(class="form-control", rows=5, placeholder="Опишите проблему") }}
+            </div>
+            {{ form.submit(class="btn-primary") }}
+        </form>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

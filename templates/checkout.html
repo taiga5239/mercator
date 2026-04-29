@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Оформление заказа{% endblock %}
+
+{% block content %}
+<div class="checkout-page">
+    <div class="checkout-container">
+        <h1 class="page-title">Оформление заказа</h1>
+        
+        <form method="POST" id="checkoutForm" novalidate>
+            <div class="checkout-field">
+                <input type="tel" name="phone" id="phone" class="form-control" placeholder="Телефон" value="{{ current_user.phone or '' }}" required>
+            </div>
+            <div class="checkout-field">
+                <input type="email" name="email" id="email" class="form-control" placeholder="Почта" value="{{ current_user.email or '' }}" required>
+            </div>
+            <div class="checkout-field">
+                <input type="text" name="address" id="address" class="form-control" placeholder="Адрес доставки (Почта России)" value="">
+            </div>
+            
+            <div class="pickup-button-wrapper">
+                <button type="button" class="pickup-btn" onclick="openPickupModal()">Самовывоз</button>
+            </div>
+            
+            <div class="checkout-field">
+                <input type="text" name="card_number" id="card_number" class="form-control" placeholder="Номер карты" maxlength="19" required>
+            </div>
+            <div class="checkout-field">
+                <input type="text" name="card_holder" id="card_holder" class="form-control" placeholder="Имя владельца карты" required>
+            </div>
+            <div class="checkout-row">
+                <div class="checkout-field">
+                    <input type="text" name="expiry" id="expiry" class="form-control" placeholder="Срок действия" maxlength="5" required>
+                </div>
+                <div class="checkout-field">
+                    <input type="text" name="cvv" id="cvv" class="form-control" placeholder="CVV/CVC-код" maxlength="4" required>
+                </div>
+            </div>
+            
+            <div class="checkout-actions">
+                <button type="submit" name="submit" class="checkout-submit-btn">Оформить</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Модальное окно для выбора адреса самовывоза -->
+<div id="pickupModal" class="modal">
+    <div class="modal-content pickup-modal-content">
+        <div class="pickup-address-wrapper">
+            <div class="pickup-address" onclick="selectPickupAddress()">
+                <span class="pickup-address-text">г. Москва ул. Черемухина д. 3 с1</span>
+                <div class="pickup-address-underline"></div>
+            </div>
+        </div>
+        <div class="pickup-back">
+            <img src="{{ url_for('static', filename='images/стрелка.png') }}" alt="Назад" class="pickup-back-icon" onclick="closePickupModal()">
+        </div>
+    </div>
+</div>
+
+<script>
+    const pickupModal = document.getElementById('pickupModal');
+    const addressInput = document.getElementById('address');
+    
+    function openPickupModal() {
+        if (pickupModal) {
+            pickupModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+    }
+    
+    function closePickupModal() {
+        if (pickupModal) {
+            pickupModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+    }
+    
+    function selectPickupAddress() {
+        if (addressInput) {
+            addressInput.value = 'г. Москва ул. Черемухина д. 3 с1';
+        }
+        closePickupModal();
+    }
+    
+    window.onclick = function(event) {
+        if (event.target == pickupModal) {
+            closePickupModal();
+        }
+    }
+</script>
+{% endblock %}

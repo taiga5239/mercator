@@ -1,0 +1,2141 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    background-color: transparent;
+    overflow-x: hidden;
+    height: 100%;
+}
+
+body {
+    font-family: 'Fuzzy Bubbles', cursive;
+    background-color: transparent;
+    color: rgba(193, 188, 188, 1);
+    min-height: 100vh;
+}
+
+/* Навигация */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5vh 2vw;
+    background: transparent !important;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo a {
+    display: block;
+    cursor: pointer;
+}
+
+.logo img {
+    width: 6vh;
+    height: 6vw;
+    max-width: 110px;
+    min-width: 110px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+    margin-left: 20px;
+    flex: 1;
+}
+
+.nav-btn {
+    padding: 15px 30px;
+    box-sizing: border-box;
+    border: 2px solid rgba(193, 188, 188, 1);
+    border-radius: 50px;
+    background: transparent;
+    color: rgba(206, 201, 201, 0.92);        /* новый цвет */
+    cursor: pointer;
+    font-family: "Inter", sans-serif;        /* новый шрифт */
+    font-size: 24px;                         /* новый размер */
+    font-weight: 400;                        /* новое начертание */
+    line-height: 29px;                       /* новая высота строки */
+    text-decoration: none;
+    display: inline-block;
+    text-align: left;                        /* новое выравнивание */
+    letter-spacing: 0px;                     /* явно задаём */
+}
+
+.nav-btn:hover {
+    background: rgba(135, 27, 27, 1);
+    color: white;
+}
+
+.nav-icons {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.icon-btn img {
+    width: 50px;
+    height: 50px;
+}
+
+/* Flash сообщения */
+.flash-messages {
+    position: fixed;
+    top: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1100;
+    width: 90%;
+    max-width: 500px;
+}
+
+.alert {
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    text-align: center;
+    animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.alert-success {
+    background: rgba(40, 167, 69, 0.9);
+    color: white;
+}
+
+.alert-danger {
+    background: rgba(135, 27, 27, 0.9);
+    color: white;
+}
+
+.alert-warning {
+    background: rgba(255, 193, 7, 0.9);
+    color: #333;
+}
+
+.alert-info {
+    background: rgba(23, 162, 184, 0.9);
+    color: white;
+}
+/* Фон кирпич для форм входа/регистрации */
+.brick-bg {
+    background-image: url('/static/images/кирпич.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Информация о доставке */
+.delivery-info {
+    margin-bottom: 20px;
+}
+
+.delivery-option {
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(135, 27, 27, 0.5);
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 10px;
+}
+
+.delivery-option strong {
+    color: rgba(206, 201, 201, 0.92);
+    font-size: 18px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.delivery-option p {
+    color: rgba(193, 188, 188, 1);
+    margin: 5px 0;
+}
+
+.delivery-option small {
+    color: rgba(193, 188, 188, 0.7);
+    font-size: 12px;
+}
+/* Основная страница */
+.main-page {
+    min-height: 100vh;
+    position: relative;
+    padding: 90px;
+    background-image: url('/static/images/fon.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    height: 100vh;
+}
+
+.main-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    width: 100%;
+    min-height: calc(100vh - 90px);
+    position: relative;
+}
+
+.model-col {
+    align-self: flex-end;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.model-image {
+    width: 75vh;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+.title-col {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 20px;
+    text-align: center;
+    z-index: 20;
+    pointer-events: none;
+}
+
+.brand-title {
+    font-size: clamp(40px, 10vw, 190px);
+    color: rgba(206, 201, 201, 0.92);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    letter-spacing: 4px;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.collection-col {
+    position: absolute;
+    right: 5%;
+    bottom: 20%;
+    z-index: 10;
+}
+
+.new-collection {
+    color: rgba(206, 201, 201, 0.92);
+    font-family: "Jacques Francois";
+    font-style: normal;
+    font-size: 64px;
+    font-weight: 400;
+    line-height: 63px;
+    letter-spacing: 0px;
+    border-bottom: 2px solid rgba(135, 27, 27, 1);
+    margin-bottom: 20px;
+    display: inline-block;
+}
+
+.products-grid {
+    display: flex;
+    gap: clamp(10px, 2vw, 30px);
+}
+
+.product-card {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 42px;
+    overflow: hidden;
+    box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+    cursor: default;
+    width: clamp(200px, 25vw, 350px);
+}
+
+.product-card a {
+    display: block;
+}
+
+.product-card img {
+    width: 100%;
+    height: clamp(200px, 25vw, 350px);
+    object-fit: cover;
+}
+
+/* Каталог */
+.catalog-page {
+    background-image: url('/static/images/fon.png');
+    background-size: cover;
+    background-attachment: fixed;
+    min-height: 100vh;
+    padding: 120px;
+}
+
+.page-title {
+    font-family: "Jacques Francois";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 64px;
+    line-height: 66px;
+    letter-spacing: 0px;
+    text-align: justify;
+    color: rgba(206, 201, 201, 0.92);
+    margin-bottom: 40px;
+    border-bottom: 2px solid rgba(135, 27, 27, 1);
+    display: inline-block;
+}
+
+.catalog-page .page-title {
+    margin-left: 50px; /* Сдвиг заголовка вправо */
+}
+
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.catalog-item {
+    background: transparent;
+    overflow: hidden;
+}
+
+.catalog-item img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    cursor: pointer;
+    box-sizing: border-box;
+    border: 4px solid rgba(140, 17, 17, 2);
+    border: 4px solid transparent;
+    border-radius: 33px;
+    background: linear-gradient(to bottom, rgba(140, 17, 17, 2), white) border-box;
+    
+}
+
+.item-info {
+    padding: 15px 0 5px 0;
+    background: transparent;
+}
+
+.item-name {
+    font-family: "Jacques Francois";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 30px;
+    line-height: 47px;
+    color: rgba(219, 216, 216, 0.92);
+    margin-bottom: 10px;
+}
+
+.item-price {
+    font-family: "Jacques Francois";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 32px;
+    letter-spacing: 0px;
+    text-align: justify;
+    color: rgba(219, 216, 216, 0.92);
+    margin-bottom: 15px;
+}
+
+.add-to-cart {
+    width: 100%;
+    padding: 12px;
+    background: rgba(135, 27, 27, 1);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Fuzzy Bubbles', cursive;
+    font-size: 16px;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+
+.add-to-cart:hover {
+    background: rgba(100, 20, 20, 1);
+}
+
+/* Страница товара */
+.product-page {
+    background-image: url('/static/images/fon2.png');
+    background-size: cover;
+    background-attachment: fixed;
+    min-height: 100vh;
+    padding: 120px;
+}
+
+.product-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px;
+}
+
+/* Заголовок над фоткой */
+.product-title {
+    color: rgba(219, 216, 216, 0.92);
+    font-family: "Jacques Francois";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 48px;
+    line-height: 63px;
+    letter-spacing: 0px;
+    text-align: justify;
+    margin-bottom: 30px;
+    border-bottom: 2px solid rgba(135, 27, 27);
+    padding-bottom: 3px;
+    display: inline-block;
+}
+
+.product-detail {
+    display: flex;
+    gap: 80px;
+    align-items: flex-start;
+}
+
+/* Фотография сдвинута левее, размер не уменьшен */
+
+.product-image img {
+    width: 100%;
+    height: 580px;
+    object-fit: cover;
+    cursor: pointer;
+    box-sizing: border-box;
+    border: 4px solid rgba(140, 17, 17, 2);
+    border: 4px solid transparent;
+    border-radius: 33px;
+    background: linear-gradient(to bottom, rgba(140, 17, 17, 2), white) border-box;
+}
+
+.product-info {
+    flex: 1;
+    max-width: 100%;
+}
+
+/* Тип одежды */
+.product-type {
+    color: rgba(219, 216, 216, 0.92);
+    font-family: "Jacques Francois";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 35px;
+    line-height: 37px;
+    letter-spacing: 0px;
+    text-align: justify;
+    margin: 0 0 15px 0;
+}
+
+/* Цена */
+.product-price {
+    color: rgba(219, 216, 216, 0.92);
+    font-family: "Jacques Francois";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 35px;
+    line-height: 48px;
+    letter-spacing: 0px;
+    text-align: justify;
+    margin-bottom: 30px;
+}
+
+/* Строка выбора размера */
+.product-size-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    gap: 20px;
+}
+
+.size-selector {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-shrink: 0;
+}
+
+.size-label {
+    color: rgba(206, 201, 201, 1);
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 29px;
+    letter-spacing: 0px;
+    text-align: justify;
+}
+
+.size-dropdown {
+    background: transparent;
+    border: none;
+    color: rgba(206, 201, 201, 1);
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 29px;
+    cursor: pointer;
+    outline: none;
+    padding: 5px;
+}
+
+.size-dropdown option {
+    background: rgba(0, 0, 0, 0.8);
+    color: rgba(206, 201, 201, 1);
+}
+
+/* Таблица размеров - справа от размеров */
+.size-chart {
+    color: rgba(206, 201, 201, 1);
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 27px;
+    text-decoration: none;
+    border-bottom: 2px solid rgba(135, 27, 27, 1);
+    padding-bottom: 3px;
+    cursor: default;
+    white-space: nowrap;
+    margin-left: auto;
+}
+
+/* Описание */
+.product-description {
+    margin: 35px 0;
+}
+
+.description-title {
+    color: rgba(206, 201, 201, 1);
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 31px;
+    letter-spacing: 0px;
+    text-align: justify;
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+.description-text {
+    color: rgba(206, 201, 201, 1);
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 34px;
+    letter-spacing: 0px;
+    text-align: justify;
+    margin: 0;
+    width: 100%;
+}
+
+
+/* Кнопки */
+.product-buttons {
+    display: flex;
+    gap: 40px;
+    margin-top: 40px;
+    align-items: flex-start;
+}
+
+/* Кнопка "Добавить в корзину" */
+.product-cart-btn {
+    box-sizing: border-box;
+    border: 2px solid rgba(96, 38, 38, 1);
+    border-radius: 50px;
+    background: transparent;
+    color: rgba(206, 201, 201, 0.92);
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 29px;
+    letter-spacing: 0px;
+    text-align: center;
+    -webkit-text-stroke-width: 1px;
+    -webkit-text-stroke-color: rgba(96, 38, 38, 1);
+    padding: 16px 42px;
+    cursor: pointer;
+    transition: 0.2s;
+    white-space: nowrap;
+}
+
+.product-cart-btn:hover {
+    background: rgba(135, 27, 27, 0.3);
+}
+
+.right-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    flex-shrink: 0;
+}
+
+/* Кнопки "Быстрая покупка" и "Добавить в избранное" */
+.product-buy-btn, .product-fav-btn {
+    box-sizing: border-box;
+    border: 2px solid rgba(206, 201, 201, 1);
+    border-radius: 50px;
+    background: transparent;
+    color: rgba(206, 201, 201, 0.92);
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 29px;
+    letter-spacing: 0px;
+    text-align: center;
+    padding: 12px 36px;
+    cursor: pointer;
+    transition: 0.2s;
+    white-space: nowrap;
+}
+
+.product-buy-btn:hover, .product-fav-btn:hover {
+    background: rgba(206, 201, 201, 0.1);
+    border-color: rgba(135, 27, 27, 1);
+}
+
+
+
+
+/* Корзина */
+.cart-page {
+    background-image: url('/static/images/fon2.png');
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+    padding: 120px;
+    
+}
+/* Сдвиг заголовка Корзина */
+.cart-page .page-title {
+    margin-left: 50px;  /* Сдвиг вправо */
+    margin-top: 20px;   /* Сдвиг вниз */
+}
+
+
+/* Стили для корзины */
+.cart-items {
+    width: 100%;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid #eee;
+    gap: 20px;
+}
+
+.cart-item-info {
+    flex: 2;
+    text-align: left;
+}
+
+.cart-item-header {
+    margin-bottom: 10px;
+}
+
+.cart-item-type,
+.cart-item-name {
+    color: rgba(206, 201, 201, 1);
+    font-family: "Inter";
+    font-style: normal;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 29px;
+    letter-spacing: 0px;
+    text-align: left;
+    margin-left: 50px;
+}
+
+.cart-item-type {
+    margin-right: 8px;
+}
+
+.cart-item-name {
+    margin-left: 0;
+}
+
+.cart-item-price {
+    color: rgba(206, 201, 201, 1);
+    font-family: "Jacques Francois";
+    font-style: normal;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 29px;
+    letter-spacing: 0px;
+    text-align: left;
+    margin-bottom: 8px;
+    margin-top: 15px;
+    margin-left: 50px;
+}
+
+.cart-item-size {
+    color: rgba(206, 201, 201, 1);
+    font-family: "Inter";
+    font-style: normal;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 29px;
+    letter-spacing: 0px;
+    text-align: left;
+    margin-left: 50px;
+}
+
+.cart-item-image {
+    flex: 0 0 150px;
+}
+
+.cart-item-image img {
+    width: 150px;
+    height: 132px;
+    box-sizing: border-box;
+    border: 1px solid rgba(140, 17, 17, 1);
+    border-radius: 33px;
+    object-fit: cover;
+}
+
+.cart-item-remove {
+    flex: 0 0 auto;
+}
+
+.cart-remove-btn {
+    display: inline-block;
+    box-sizing: border-box;
+    border: 2px solid rgba(193, 188, 188, 1);
+    border-radius: 50px;
+    background: transparent;
+    padding: 10px 25px;
+    color: rgba(206, 201, 201, 0.92);
+    font-family: "Inter";
+    font-style: normal;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 29px;
+    letter-spacing: 0px;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.cart-remove-btn:hover {
+    background: rgba(140, 17, 17, 1);
+    border-color: rgba(140, 17, 17, 1);
+    color: #fff;
+}
+
+.cart-total {
+    text-align: right;
+    font-family: 'Inter', sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    margin-top: 30px;
+    padding-top: 20px;
+    color: rgba(206, 201, 201, 1);
+}
+
+.cart-actions {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    margin-top: 30px;
+}
+
+.checkout-btn {
+    display: inline-block;
+    box-sizing: border-box;
+    border: 2px solid rgba(96, 38, 38, 1);
+    border-radius: 50px;
+    background: transparent;
+    padding: 12px 35px;
+    color: rgba(206, 201, 201, 0.92);
+    font-family: "Inter";
+    font-style: normal;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 29px;
+    letter-spacing: 0px;
+    text-align: left;
+    text-decoration: none;
+    -webkit-text-stroke-width: 1px;
+    -webkit-text-stroke-color: rgba(96, 38, 38, 1);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-left: 150px;
+    margin-bottom: 50px;
+}
+
+.checkout-btn:hover {
+    background: rgba(96, 38, 38, 1);
+    color: #fff;
+    
+}
+
+
+/* Избранное */
+.favorites-page {
+    background-image: url('/static/images/fon2.png');
+    background-size: cover;
+    background-attachment: fixed;
+    min-height: 100vh;
+    padding: 120px;
+}
+/* Сдвиг заголовка Избранное */
+.favorites-page .page-title {
+    margin-left: 50px;  /* Сдвиг вправо */
+    margin-top: 20px;   /* Сдвиг вниз */
+}
+
+.favorites-items {
+    width: 100%;
+}
+
+.favorite-item {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 20px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.favorite-item-image {
+    flex: 0 0 150px;
+}
+
+.favorite-item-image img {
+    width: 150px;
+    height: 132px;
+    box-sizing: border-box;
+    border: 1px solid rgba(140, 17, 17, 1);
+    border-radius: 33px;
+    object-fit: cover;
+}
+
+.favorite-item-info {
+    flex: 1;
+    text-align: left;
+}
+
+.favorite-item-name {
+    color: rgba(206, 201, 201, 1);
+    font-family: "Inter";
+    font-style: normal;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 29px;
+    letter-spacing: 0px;
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.favorite-remove-btn {
+    display: inline-block;
+    box-sizing: border-box;
+    border: 2px solid rgba(193, 188, 188, 1);
+    border-radius: 50px;
+    background: transparent;
+    padding: 10px 25px;
+    color: rgba(206, 201, 201, 0.92);
+    font-family: "Inter";
+    font-style: normal;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 29px;
+    letter-spacing: 0px;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.favorite-remove-btn:hover {
+    background: rgba(140, 17, 17, 1);
+    border-color: rgba(140, 17, 17, 1);
+    color: #fff;
+}
+
+/* Пустые сообщения в корзине и избранном */
+.empty-message {
+    margin-top: 50px;
+    margin-left: 50px;
+}
+
+.empty-message p {
+    color: rgba(206, 201, 201, 1);
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 29px;
+    letter-spacing: 0px;
+    text-align: left;
+}
+
+/* Профиль */
+.profile-page {
+    background-image: url('/static/images/fon2.png');
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+    padding: 120px;
+    position: relative;
+}
+
+.profile-container {
+    max-width: 700px;
+    margin: 0;
+    margin-left: 50px;
+    background: transparent;
+}
+
+/* Заголовок */
+.profile-container .title-wrapper {
+    margin-bottom: 50px;
+}
+
+.profile-container .page-title {
+    color: rgba(206, 201, 201, 1);
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 68px;
+    letter-spacing: 0px;
+    text-align: left;
+    display: block;
+    padding: 14px 0 10px 0;
+    border-bottom: 3px solid rgba(135, 27, 27, 1);
+    margin: 0;
+    width: 100%;
+}
+
+/* Режим просмотра */
+.view-mode .info-group {
+    margin-bottom: 30px;
+}
+
+.view-mode .info-value {
+    color: rgba(206, 201, 201, 1);
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 29px;
+    letter-spacing: 0px;
+    text-align: left;
+    padding: 14px 0 10px 0;
+    border-bottom: 3px solid rgba(140, 17, 17, 1);
+    margin: 0;
+    width: 100%;
+}
+
+/* Забыли пароль? - просто текст, не кликабельный */
+.forgot-password-wrapper {
+    text-align: right;
+    margin: 20px 0 50px 0;
+}
+
+.forgot-password-text {
+    color: rgba(254, 254, 254, 1);
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 29px;
+    letter-spacing: 0px;
+    text-align: left;
+    display: inline-block;
+}
+
+/* Кнопки */
+.profile-buttons {
+    display: flex;
+    gap: 50px;
+    margin-top: 30px;
+    flex-wrap: nowrap;
+}
+
+.btn-edit, .btn-save, .btn-cancel {
+    box-sizing: border-box;
+    border: 2px solid rgba(96, 38, 38, 1);
+    border-radius: 50px;
+    background: transparent;
+    color: rgba(206, 201, 201, 0.92);
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 26px;
+    line-height: 31px;
+    letter-spacing: 0px;
+    text-align: center;
+    -webkit-text-stroke-width: 1px;
+    -webkit-text-stroke-color: rgba(96, 38, 38, 1);
+    padding: 14px 35px;
+    cursor: pointer;
+    transition: 0.2s;
+    text-decoration: none;
+    display: inline-block;
+    background-color: transparent;
+    min-width: 180px;
+}
+
+.btn-edit:hover, .btn-save:hover, .btn-cancel:hover {
+    background: rgba(135, 27, 27, 0.3);
+}
+
+/* Неактивная кнопка "Сохранить" в режиме просмотра */
+.btn-save:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: transparent;
+}
+
+.btn-save:disabled:hover {
+    background: transparent;
+}
+
+/* Режим редактирования */
+.profile-container .form-group {
+    margin-bottom: 30px;
+}
+
+.profile-container .form-control {
+    width: 100%;
+    padding: 14px 0 10px 0;
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid rgba(140, 17, 17, 1);
+    border-radius: 0px;
+    color: rgba(206, 201, 201, 1);
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 29px;
+    outline: none;
+}
+
+.profile-container .form-control::placeholder {
+    color: rgba(206, 201, 201, 0.7);
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 29px;
+}
+
+.profile-container .form-control:focus {
+    border-bottom: 3px solid rgba(140, 17, 17, 1);
+}
+
+/* Кнопка выйти - внизу справа */
+.logout-section {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+}
+
+.btn-logout {
+    box-sizing: border-box;
+    border: 2px solid rgba(193, 188, 188, 1);
+    border-radius: 50px;
+    background: transparent;
+    color: rgba(206, 201, 201, 0.92);
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 29px;
+    letter-spacing: 0px;
+    text-align: left;
+    padding: 14px 45px;
+    cursor: pointer;
+    transition: 0.2s;
+    text-decoration: none;
+    display: inline-block;
+    background-color: transparent;
+}
+
+.btn-logout:hover {
+    background: rgba(135, 27, 27, 0.3);
+    border-color: rgba(135, 27, 27, 1);
+}
+
+/* Заказы */
+.orders-page {
+    background-image: url('/static/images/fon2.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    padding: 90px;
+}
+
+.orders-container {
+    max-width: 800px;
+    margin: 0;
+}
+
+.order-card {
+    background: transparent;
+    padding: 25px 0;
+    margin-bottom: 25px;
+    border-bottom: 1px solid rgba(206, 201, 201, 0.3);
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.order-number {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 24px;
+    color: rgba(195, 173, 173, 1);
+}
+
+.order-status {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    border: 2px solid rgba(96, 38, 38, 1);
+    border-radius: 50px;
+    background: rgba(206, 201, 201, 0.92);
+    padding: 6px 20px;
+    color: #1a1a1a;
+}
+
+.order-items {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    color: rgba(206, 201, 201, 1);
+    margin: 12px 0;
+}
+
+.order-date, .order-total {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    color: rgba(206, 201, 201, 0.7);
+    margin: 8px 0;
+}
+
+.cancel-order-btn {
+    background: rgba(206, 201, 201, 0.92);
+    border: 2px solid rgba(206, 201, 201, 1);
+    border-radius: 50px;
+    padding: 8px 24px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    color: #1a1a1a;
+    cursor: pointer;
+    margin-top: 12px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.cancel-order-btn:hover {
+    background: rgba(135, 27, 27, 1);
+    border-color: rgba(135, 27, 27, 1);
+    color: white;
+}
+
+/* Оформление заказа */
+.checkout-page {
+    background-image: url('/static/images/fon2.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    padding: 90px;
+}
+
+.checkout-container {
+    margin-top: 50px;
+    width: 100%;
+}
+
+
+.checkout-field {
+    margin-bottom: 20px;
+}
+
+.checkout-field .form-control {
+    width: 100%;
+    max-width: 400px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid #fff;
+    padding: 12px 0;
+    font-family: "Inter";
+    font-style: normal;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 29px;
+    letter-spacing: 0px;
+    text-align: left;
+    color: #fff;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.checkout-field .form-control:focus {
+    border-bottom-color: rgba(140, 17, 17, 1);
+}
+
+.checkout-field .form-control::placeholder {
+    color: rgba(206, 201, 201, 0.92);
+    font-family: "Inter";
+    font-style: normal;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 29px;
+    letter-spacing: 0px;
+    text-align: left;
+}
+
+.checkout-row {
+    display: flex;
+    gap: 20px;
+    max-width: 400px;
+}
+
+.checkout-row .checkout-field {
+    flex: 1;
+}
+
+.pickup-button-wrapper {
+    margin-bottom: 30px;
+}
+
+.pickup-btn {
+    display: inline-block;
+    box-sizing: border-box;
+    border: 2px solid rgba(193, 188, 188, 1);
+    border-radius: 50px;
+    background: transparent;
+    padding: 10px 25px;
+    color: rgba(206, 201, 201, 0.92);
+    font-family: "Inter";
+    font-style: normal;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 29px;
+    letter-spacing: 0px;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.pickup-btn:hover {
+    background: rgba(140, 17, 17, 1);
+    border-color: rgba(140, 17, 17, 1);
+    color: #fff;
+}
+
+.checkout-actions {
+    margin-top: 40px;
+}
+
+.checkout-submit-btn {
+    display: inline-block;
+    box-sizing: border-box;
+    border: 2px solid rgba(96, 38, 38, 1);
+    border-radius: 50px;
+    background: transparent;
+    padding: 12px 35px;
+    color: rgba(206, 201, 201, 0.92);
+    font-family: "Inter";
+    font-style: normal;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 29px;
+    letter-spacing: 0px;
+    text-align: left;
+    text-decoration: none;
+    -webkit-text-stroke-width: 1px;
+    -webkit-text-stroke-color: rgba(96, 38, 38, 1);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.checkout-submit-btn:hover {
+    background: rgba(96, 38, 38, 1);
+    color: #fff;
+}
+
+.pickup-modal-content {
+    background: #1a1a1a;
+    background-origin: border-box;
+    background-clip: padding-box;
+    width: 90%;
+    position: relative;
+    min-height: 450px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid rgba(94, 27, 27, 0.6);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 -10px 20px rgba(94, 11, 11, 0.1);
+}
+
+.pickup-address-wrapper {
+    flex: 1;
+    display: flex;
+    margin-bottom: 60px;
+}
+
+.pickup-address {
+    cursor: pointer;
+    text-align: center;
+}
+
+.pickup-address-text {
+    color: rgba(206, 201, 201, 0.92);
+    font-family: "Inter";
+    font-style: normal;
+    font-size: 36px;
+    font-weight: 400;
+    line-height: 29px;
+    letter-spacing: 0px;
+}
+
+.pickup-address-underline {
+    height: 2px;
+    background: #fff;
+    margin-top: 8px;
+    width: 100%;
+}
+
+.pickup-back {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+}
+
+.pickup-back-icon {
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.pickup-back-icon:hover {
+    transform: scale(1.1);
+}
+
+/* Аутентификация */
+.auth-page {
+    background-image: url('/static/images/fon2.png');
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+    padding: 150px 20px;
+}
+
+.auth-container {
+    max-width: 500px;
+    margin: 0 auto;
+    background-image: url('/static/images/кирпич.png');
+    padding: 40px;
+    border-radius: 30px;
+    border: 1px solid rgba(135, 27, 27, 0.5);
+}
+
+.auth-links {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.auth-links a {
+    color: rgba(254, 254, 254, 1);
+}
+
+/* Вкладки входа/регистрации */
+.auth-tabs {
+    
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 40px;
+    padding-bottom: 15px;
+    border-bottom: none;
+}
+
+.auth-tab {
+    cursor: pointer;
+    text-decoration: none;
+    padding-bottom: 12px;  /* Отступ для красной линии */
+
+}
+
+/* Активная вкладка (Вход) */
+.auth-tab.active {
+    font-family: "Inter";
+    font-style: Extra Bold;
+    font-size: 36px;
+    text-align: left;
+    color: rgba(255, 253, 253);
+    border-bottom: 3px solid rgba(135, 27, 27, 1);
+}
+
+/* Неактивная вкладка */
+.auth-tab:not(.active) {
+    font-family: "Inter";
+    font-style: Regular;
+    font-size: 36px;
+    text-align: left;
+    color: rgba(254, 254, 254);
+    border-bottom: none;
+}
+
+.auth-tab:not(.active):hover {
+    color: rgba(254, 254, 254, 1);
+}
+
+/* Форма входа/регистрации */
+.auth-form {
+    transition: all 0.3s ease;
+}
+
+/* Стили для страницы поддержки */
+.support-page {
+    background-image: url('/static/images/fon2.png');
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+    padding: 120px;
+}
+
+.support-container {
+    max-width: 1000px;
+    width: 100%;
+    margin: 0;
+    margin-left: 50px; /* Сдвиг вправо от левого края */
+}
+
+/* Стиль заголовка "Поддержка" */
+.support-container .page-title {
+    color: rgba(206, 201, 201, 1);
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 48px;
+    line-height: 58px;
+    letter-spacing: 0px;
+    text-align: left;
+    border-bottom: 2px solid rgba(135, 27, 27, 1);
+    display: inline-block;
+    margin-bottom: 40px;
+}
+
+/* Стиль для поля сообщения - сильно увеличенное окно */
+.support-container .form-group textarea {
+    box-sizing: border-box;
+    border: 3px solid rgba(107, 28, 28, 0.46);
+    background: rgba(61, 56, 56, 1);
+    color: rgba(206, 201, 201, 0.92);
+    font-family: 'Inter', sans-serif;
+    font-size: 20px;
+    padding: 25px;
+    border-radius: 15px;
+    width: 100%;
+    min-height: 400px;
+    resize: vertical;
+}
+
+.support-container .form-group textarea::placeholder {
+    color: rgba(206, 201, 201, 0.6);
+    font-family: 'Kodchasan', sans-serif;
+    font-size: 20px;
+}
+
+/* Скрываем label "Сообщение" */
+.support-container .form-group label {
+    display: none;
+}
+
+/* Стиль для кнопки Отправить */
+.support-container .btn-primary {
+    color: rgba(206, 201, 201, 0.92);
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 28px; /* Увеличено с 24px до 28px */
+    line-height: 29px; /* Оставлено без изменений */
+    letter-spacing: 0px;
+    text-align: left;
+    -webkit-text-stroke-width: 0.5px;
+    -webkit-text-stroke-color: rgba(96, 38, 38, 1);
+    background: transparent;
+    border: 3px solid rgba(96, 38, 38, 1);
+    border-radius: 30px;
+    padding: 15px 40px; /* Оставлено без изменений */
+    cursor: pointer;
+    transition: 0.2s;
+    margin-top: 30px;
+    display: inline-block;
+    text-decoration: none;
+}
+
+.support-container .btn-primary:hover {
+    background: rgba(135, 27, 27, 0.3);
+    border-color: rgba(135, 27, 27, 1);
+    -webkit-text-stroke-color: rgba(135, 27, 27, 1);
+}
+
+/* Модальное окно */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Модальное окно */
+.modal-content {
+    position: relative;
+    max-width: 750px;
+    width: 90%;
+    padding: 50px 60px;
+    background-image: url('/static/images/кирпич.png');
+    background-size: cover;
+    background-position: center;
+    background-origin: border-box;
+    background-clip: padding-box;
+    border: 3px solid rgba(94, 27, 27, 0.6);
+    border-radius: 20px;
+    box-sizing: border-box;
+    overflow: hidden;
+    box-shadow: 0 -10px 20px rgba(94, 11, 11, 0.1);
+}
+
+/* Роза */
+.modal-logo {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    cursor: pointer;
+    width: 120px;
+    height: 120px;
+    transition: 0.2s;
+}
+
+.modal-logo:hover {
+    opacity: 0.7;
+}
+
+/* Вкладки - увеличенные, прижаты к левому краю, без подчеркивания */
+.auth-tabs-modal {
+    display: flex;
+    justify-content: flex-start;
+    gap: 50px;
+    margin-bottom: 40px;
+    padding-left: 0;
+    margin-top: -15px;
+}
+
+.auth-tab-modal {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: "Inter", sans-serif;
+    font-size: 36px;
+    line-height: 44px;
+    letter-spacing: 0px;
+    text-align: left;
+    padding-bottom: 8px;
+    transition: 0.2s;
+}
+
+.auth-tab-modal.active {
+    color: rgba(255, 253, 253, 1);
+    font-weight: 800;
+    font-style: normal;
+}
+/* Неактивная вкладка */
+.auth-tab-modal:not(.active) {
+    color: rgba(254, 254, 254, 1);
+    font-weight: 400;
+    font-style: normal;
+    opacity: 1;
+}
+
+.auth-tab-modal:not(.active):hover {
+    opacity: 0.8;
+}
+
+/* Поля ввода - подчеркивание без скругления */
+.auth-form-modal .form-group {
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.auth-form-modal .form-control {
+    width: 100%;
+    padding: 12px 0 8px 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(254, 254, 254, 1);
+    border-radius: 0px;
+    color: rgba(254, 254, 254, 1);
+    font-family: "Kodchasan";
+    font-style: light;
+    font-weight: 275;
+    font-size: 36px;
+    line-height: 47px;
+    letter-spacing: 0px;
+    text-align: left;
+    outline: none;
+}
+
+.auth-form-modal .form-control::placeholder {
+    width: 100%;
+    padding: 14px 0 10px 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(254, 254, 254, 1);
+    border-radius: 0px;
+    color: rgba(158, 154, 154, 1);
+    font-family: "Kodchasan", sans-serif;
+    font-weight: 300;
+    font-size: 36px;
+    line-height: 47px;
+    letter-spacing: 0px;
+    text-align: left;
+    outline: none;
+}
+
+.auth-form-modal .form-control:focus {
+    border-bottom: 1px solid rgba(254, 254, 254, 1);
+    box-shadow: none;
+}
+
+/* Забыли пароль? - справа */
+.forgot-password {
+    text-align: left;
+    margin-bottom: 30px;
+}
+
+.forgot-password a {
+    color: rgba(254, 254, 254, 1);
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 29px;
+    letter-spacing: 0px;
+    text-align: left;
+    text-decoration: none;
+    cursor: default;
+}
+
+.forgot-password a:hover {
+    text-decoration: none;
+    color: rgba(254, 254, 254, 0.8);
+}
+
+/* Кнопка - еще меньше, с растушевкой фона */
+/* Кнопка Вход/Регистрация */
+.auth-form-modal .btn-primary {
+    width: auto;
+    min-width: 180px;
+    padding: 12px 35px;
+    background: rgba(97, 76, 76, 1);
+    border: none;
+    border-radius: 60px;
+    position: relative;
+    color: rgba(255, 238, 238, 1);
+    font-family: "Kodchasan", sans-serif;
+    font-weight: 300;
+    font-size: 36px;
+    line-height: 47px;
+    letter-spacing: 0px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Растушевка только для фона кнопки */
+.auth-form-modal .btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(97, 76, 76, 1);
+    border-radius: 60px;
+    filter: blur(8px);
+    z-index: -1;
+}
+
+.auth-form-modal .btn-primary:hover::before {
+    background: rgba(120, 90, 90, 1);
+}
+
+.auth-form-modal .btn-primary:hover {
+    background: rgba(120, 90, 90, 1);
+}
+
+/* Формы */
+.auth-form-modal {
+    display: none;
+}
+
+.auth-form-modal.active {
+    display: block;
+}
+
+/* Модальное окно поиска */
+.search-modal-content {
+    max-width: 700px;
+    width: 90%;
+    padding: 50px 40px 200px 40px;
+    background-image: url('/static/images/кирпич.png');
+    background-size: cover;
+    background-position: center;
+    background-origin: border-box;
+    background-clip: padding-box;
+    position: relative;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    border: 3px solid rgba(94, 27, 27, 0.6);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 -10px 20px rgba(94, 11, 11, 0.1);
+}
+
+/* Роза в модальном окне поиска */
+.search-modal-content .modal-logo {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    cursor: pointer;
+    width: 100px;
+    height: 100px;
+    transition: 0.2s;
+    z-index: 10;
+}
+
+.search-modal-content .modal-logo:hover {
+    opacity: 0.7;
+}
+
+.search-container {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.search-input-wrapper {
+    position: relative;
+    margin-bottom: 30px;
+    flex-shrink: 0;
+}
+
+.search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+}
+
+.search-input {
+    width: calc(100% - 100px);
+    padding: 18px 20px 18px 60px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid rgba(254, 254, 254, 1);
+    color: rgba(254, 254, 254, 1);
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 28px;
+    line-height: 34px;
+    outline: none;
+}
+
+.search-input::placeholder {
+    color: rgba(254, 254, 254, 0.5);
+    font-family: "Kodchasan";
+    font-size: 28px;
+}
+
+.search-results {
+    flex: 1;
+    overflow-y: auto;
+    max-height: 500px;
+    padding-right: 10px;
+    margin-bottom: 20px;  /* Добавлен отступ снизу */
+}
+
+/* Дополнительное пространство внизу при прокрутке */
+.search-results::after {
+    content: '';
+    display: block;
+    height: 80px;
+}
+
+.search-results::-webkit-scrollbar {
+    width: 6px;
+}
+
+.search-results::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+}
+
+.search-results::-webkit-scrollbar-thumb {
+    background: rgba(135, 27, 27, 0.6);
+    border-radius: 3px;
+}
+
+.search-result-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 15px;
+    border-bottom: 1px solid rgba(254, 254, 254, 0.15);
+    cursor: pointer;
+    transition: 0.2s;
+    text-decoration: none;
+}
+
+.search-result-item:last-child {
+    border-bottom: none;
+    margin-bottom: 20px;  /* Добавлен отступ для последнего элемента */
+}
+
+.search-result-item:hover {
+    background: rgba(135, 27, 27, 0.3);
+    border-radius: 15px;
+}
+
+.search-result-img {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.search-result-info {
+    flex: 1;
+}
+
+.search-result-name {
+    color: rgba(254, 254, 254, 1);
+    font-family: "Inter";
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.search-result-type {
+    color: rgba(254, 254, 254, 0.6);
+    font-family: "Inter";
+    font-size: 16px;
+}
+
+.search-result-price {
+    color: rgba(219, 216, 216, 0.92);
+    font-family: "Jacques Francois";
+    font-size: 24px;
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+.no-results {
+    color: rgba(254, 254, 254, 0.7);
+    font-family: "Inter";
+    font-size: 22px;
+    text-align: center;
+    padding: 50px;
+    margin-bottom: 30px;
+}
+
+/* Стиль для ссылки "Мои заказы" в шапке */
+.orders-link {
+    color: rgba(206, 201, 201, 0.92);
+    font-family: "Inter";
+    font-style: normal;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 29px;
+    letter-spacing: 0px;
+    text-align: left;
+    text-decoration: none;
+    padding-bottom: 5px;
+    border-bottom: 2px solid rgba(206, 201, 201, 1);
+    margin-left: 15px;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.orders-link:hover {
+    opacity: 0.8;
+}
+
+/* Модальное окно для истории заказов */
+/* Модальное окно для истории заказов */
+.orders-modal-content {
+    background-image: url('/static/images/кирпич.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-origin: border-box;
+    background-clip: padding-box;
+    border: 3px solid rgba(94, 27, 27, 0.6);
+    border-radius: 20px;
+    padding: 20px 40px 40px 40px;
+    width: 687px;
+    height: 492px;
+    position: relative;
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-shadow: 0 -10px 20px rgba(94, 11, 11, 0.1);
+}
+
+.orders-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 30px;
+    padding: 0;
+    position: relative;
+}
+
+.orders-title {
+    color: rgba(206, 201, 201, 1);
+    font-family: "Inter";
+    font-style: normal;
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 58px;
+    letter-spacing: 0px;
+    text-align: left;
+    margin: 0;
+    padding: 0;
+    padding-bottom: 10px;
+    border-bottom: 3px solid rgba(140, 17, 17, 1);
+    flex: 0 1 auto;
+}
+
+.orders-modal-logo {
+    width: 100px;
+    height: 100px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    margin-bottom: 0;
+    margin-left: 20px;
+    position: relative;
+    top: 10px;
+}
+
+.orders-modal-logo:hover {
+    transform: scale(1.1);
+}
+
+.orders-container {
+    margin-top: 10px;
+    position: relative;
+}
+
+.orders-list {
+    margin-bottom: 20px;
+}
+
+.order-item {
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(206, 201, 201, 0.2);
+    margin-bottom: 15px;
+}
+
+.order-item:last-child {
+    border-bottom: none;
+}
+
+.order-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.order-number {
+    color: rgba(195, 173, 173, 1);
+    font-family: "Inter";
+    font-style: normal;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 29px;
+    letter-spacing: 0px;
+    text-align: left;
+}
+
+.order-status {
+    display: inline-block;
+    box-sizing: border-box;
+    border: 2px solid rgba(96, 38, 38, 1);
+    border-radius: 50px;
+    background: transparent;
+    padding: 6px 20px;
+    color: rgba(206, 201, 201, 0.92);
+    font-family: "Inter";
+    font-style: normal;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 22px;
+    letter-spacing: 0px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.order-products {
+    margin-bottom: 15px;
+}
+
+.order-product-name {
+    color: rgba(206, 201, 201, 0.8);
+    font-family: "Inter";
+    font-style: normal;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 24px;
+}
+
+.cancel-order-modal-btn {
+    display: inline-block;
+    box-sizing: border-box;
+    border: 2px solid rgba(206, 201, 201, 1);
+    border-radius: 50px;
+    background: transparent;
+    padding: 8px 25px;
+    color: rgba(206, 201, 201, 0.92);
+    font-family: "Inter";
+    font-style: normal;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 22px;
+    letter-spacing: 0px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.cancel-order-modal-btn:hover {
+    background: rgba(140, 17, 17, 1);
+    border-color: rgba(140, 17, 17, 1);
+    color: #fff;
+}
+
+/* Валидация форм в модальном окне */
+.form-control.is-invalid {
+    border-bottom: 2px solid #ff3333 !important;
+}
+
+.invalid-feedback {
+    color: #ff3333;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    margin-top: 5px;
+    display: block;
+    text-align: left;
+    padding-left: 5px;
+}
+
+/* Показ модального окна при загрузке страницы */
+.modal.show-modal {
+    display: flex;
+}
+
+/* Адаптивность */
+@media (max-width: 1000px) {
+    .main-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+    .model-col {
+        align-self: center;
+    }
+    .brand-title {
+        font-size: 64px;
+    }
+    .new-collection {
+        text-align: center;
+        display: block;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 15px 20px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+    }
+    .brand-title {
+        font-size: 48px;
+    }
+    .product-detail {
+        flex-direction: column;
+    }
+    .checkout-row {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .cart-item {
+        flex-direction: column;
+        text-align: center;
+    }
+}

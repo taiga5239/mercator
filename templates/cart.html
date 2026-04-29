@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Корзина{% endblock %}
+
+{% block content %}
+<div class="cart-page">
+    <h1 class="page-title">Корзина</h1>
+    
+    {% if cart_items and cart_items|length > 0 %}
+        <div class="cart-items">
+            {% for idx, item in enumerate(cart_items) %}
+            <div class="cart-item">
+                <div class="cart-item-info">
+                    <div class="cart-item-header">
+                        <span class="cart-item-type">{{ item.type if item.type else 'Шерстяной свитер' }}</span>
+                        <span class="cart-item-name">{{ item.name }}</span>
+                    </div>
+                    <div class="cart-item-price">{{ "{:,.0f}".format(item.price).replace(',', ' ') }} ₽</div>
+                    <div class="cart-item-size">Размер (INT/RU): {{ item.size }}</div>
+                    
+                </div>
+                <div class="cart-item-image">
+                    <img src="{{ item.img }}" alt="{{ item.name }}">
+                </div>
+                <div class="cart-item-remove">
+                    <a href="{{ url_for('remove_from_cart', item_index=idx) }}" class="cart-remove-btn">Удалить</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="cart-total">
+            Итого: {{ "{:,.0f}".format(total).replace(',', ' ') }} ₽
+        </div>
+        <div class="cart-actions">
+            <a href="{{ url_for('checkout') }}" class="checkout-btn">Оформление заказа</a>
+            
+        </div>
+    {% else %}
+        <div class="empty-message">
+            <p>В корзине пусто</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Каталог{% endblock %}
+
+{% block content %}
+<div class="catalog-page">
+    <h1 class="page-title">Каталог</h1>
+    <div class="catalog-grid">
+        {% for id, product in products.items() %}
+        <div class="catalog-item">
+            <a href="{{ url_for('product', product_id=id) }}">
+                <img src="{{ product.img }}" alt="{{ product.name }}">
+            </a>
+            <div class="item-info">
+                <h3 class="item-name">{{ product.name }}</h3>
+                <p class="item-price">{{ "{:,.0f}".format(product.price).replace(',', ' ') }} ₽</p>
+                <!-- Кнопка добавления в корзину полностью удалена -->
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

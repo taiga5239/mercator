@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Профиль{% endblock %}
+
+{% block content %}
+<div class="profile-page">
+    <div class="profile-container">
+        <div class="title-wrapper">
+            <h1 class="page-title">Настройки профиля</h1>
+        </div>
+        
+        {% if edit_mode %}
+        <!-- Режим редактирования -->
+        <form method="POST" action="{{ url_for('profile') }}" novalidate>
+            <input type="hidden" name="_method" value="PUT">
+            <div class="form-group">
+                <input type="text" name="first_name" class="form-control" placeholder="Ваше имя" value="{{ current_user.first_name }}">
+            </div>
+            <div class="form-group">
+                <input type="text" name="last_name" class="form-control" placeholder="Фамилия" value="{{ current_user.last_name }}">
+            </div>
+            <div class="form-group">
+                <input type="email" name="email" class="form-control" placeholder="Почта" value="{{ current_user.email }}">
+            </div>
+            <div class="form-group">
+                <input type="tel" name="phone" class="form-control" placeholder="Телефон" value="{{ current_user.phone }}">
+            </div>
+            
+            <div class="forgot-password-wrapper">
+                <span class="forgot-password-text">Забыли пароль?</span>
+            </div>
+            
+            <div class="profile-buttons">
+                <a href="{{ url_for('profile') }}" class="btn-cancel">Отмена</a>
+                <button type="submit" class="btn-save">Сохранить</button>
+            </div>
+        </form>
+        {% else %}
+        <!-- Режим просмотра -->
+        <div class="view-mode">
+            <div class="info-group">
+                <p class="info-value">{{ current_user.first_name }}</p>
+            </div>
+            <div class="info-group">
+                <p class="info-value">{{ current_user.last_name }}</p>
+            </div>
+            <div class="info-group">
+                <p class="info-value">{{ current_user.email }}</p>
+            </div>
+            <div class="info-group">
+                <p class="info-value">{{ current_user.phone if current_user.phone else 'Не указан' }}</p>
+            </div>
+            
+            <div class="forgot-password-wrapper">
+                <span class="forgot-password-text">Забыли пароль?</span>
+            </div>
+            
+            <div class="profile-buttons">
+                <a href="{{ url_for('profile', edit='true') }}" class="btn-edit">Редактировать</a>
+                <button type="button" class="btn-save" disabled>Сохранить</button>
+            </div>
+        </div>
+        {% endif %}
+        
+        <div class="logout-section">
+            <a href="{{ url_for('logout') }}" class="btn-logout">Выйти</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

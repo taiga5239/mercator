@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Мои заказы{% endblock %}
+
+{% block content %}
+<div class="orders-page">
+    <div class="orders-container">
+        <h1 class="page-title">История заказов</h1>
+        
+        {% if orders %}
+            {% for order in orders|reverse %}
+            <div class="order-card">
+                <div class="order-header">
+                    <span class="order-number">Заказ №{{ order.id }}</span>
+                    <span class="order-status">{{ order.status }}</span>
+                </div>
+                <div class="order-items">
+                    {% for item in order.items %}
+                        {{ item }}<br>
+                    {% endfor %}
+                </div>
+                <div class="order-date">Дата: {{ order.date }}</div>
+                <div class="order-total">Сумма: {{ "{:,.0f}".format(order.total).replace(',', ' ') }} ₽</div>
+                <form method="POST" action="{{ url_for('cancel_order', order_id=order.id) }}" onsubmit="return confirm('Вы уверены, что хотите отменить заказ?')">
+                    <button type="submit" class="cancel-order-btn">Отменить заказ</button>
+                </form>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-orders">
+                <p>У вас пока нет заказов</p>
+                <a href="{{ url_for('catalog') }}" class="btn-primary">Перейти в каталог</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

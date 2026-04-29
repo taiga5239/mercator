@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MERCATOR - {% block title %}Магазин одежды{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Jacques+Francois&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fuzzy+Bubbles:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Kodchasan:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <a href="{{ url_for('index') }}">
+                <img src="{{ url_for('static', filename='images/Роза.png') }}" alt="Rose Logo">
+            </a>
+        </div>
+        
+        <div class="nav-links">
+            <a href="{{ url_for('catalog') }}" class="nav-btn">Каталог</a>
+            <a href="{{ url_for('support') }}" class="nav-btn">Поддержка</a>
+        </div>
+        
+        <div class="nav-icons">
+            {% if current_user.is_authenticated and current_user.history.orders|length > 0 %}
+            <a href="{{ url_for('orders') }}" class="orders-link">Мои заказы: {{ current_user.history.orders|length }}</a>
+            {% endif %}
+            
+            <a href="javascript:void(0)" onclick="openSearchModal()" class="icon-btn">
+                <img src="{{ url_for('static', filename='images/лупа.png') }}" alt="Поиск">
+            </a>
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('favorites') }}" class="icon-btn">
+                    <img src="{{ url_for('static', filename='images/звезда.png') }}" alt="Избранное">
+                </a>
+                <a href="{{ url_for('cart') }}" class="icon-btn">
+                    <img src="{{ url_for('static', filename='images/корзина.png') }}" alt="Корзина">
+                </a>
+                <a href="{{ url_for('profile') }}" class="nav-btn">Профиль</a>
+            {% else %}
+                <a href="javascript:void(0)" onclick="openAuthModal()" class="icon-btn">
+                    <img src="{{ url_for('static', filename='images/звезда.png') }}" alt="Избранное">
+                </a>
+                <a href="javascript:void(0)" onclick="openAuthModal()" class="icon-btn">
+                    <img src="{{ url_for('static', filename='images/корзина.png') }}" alt="Корзина">
+                </a>
+                <a href="javascript:void(0)" onclick="openAuthModal()" class="nav-btn">Вход</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <!-- Модальное окно поиска -->
+    <div id="searchModal" class="modal">
+        <div class="modal-content search-modal-content brick-bg">
+            <img src="{{ url_for('static', filename='images/Роза.png') }}" alt="Закрыть" class="modal-logo" onclick="closeSearchModal()">
+            
+            <div class="search-container">
+                <div class="search-input-wrapper">
+                    <img src="{{ url_for('static', filename='images/лупа.png') }}" alt="Поиск" class="search-icon">
+                    <form action="{{ url_for('search_page') }}" method="GET" style="width: 100%;">
+                        <input type="text" name="q" class="search-input" placeholder="Поиск" autocomplete="off">
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="flash-messages">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    {% block content %}{% endblock %}
+
+    <script>
+        const searchModal = document.getElementById('searchModal');
+        
+        function openAuthModal() {
+            const authModal = document.getElementById('authModal');
+            if (authModal) {
+                authModal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            }
+        }
+        
+        function closeAuthModal() {
+            const authModal = document.getElementById('authModal');
+            if (authModal) {
+                authModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+        
+        function switchAuthTab(tab) {
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const tabs = document.querySelectorAll('.auth-tab-modal');
+            
+            if (tab === 'login') {
+                loginForm.classList.add('active');
+                registerForm.classList.remove('active');
+                tabs[0].classList.add('active');
+                tabs[1].classList.remove('active');
+            } else {
+                loginForm.classList.remove('active');
+                registerForm.classList.add('active');
+                tabs[0].classList.remove('active');
+                tabs[1].classList.add('active');
+            }
+        }
+
+        function openSearchModal() {
+            if (searchModal) {
+                searchModal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeSearchModal() {
+            if (searchModal) {
+                searchModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Закрытие по клику вне окна
+        window.onclick = function(event) {
+            const authModal = document.getElementById('authModal');
+            const searchModalElem = document.getElementById('searchModal');
+            
+            if (event.target == authModal) {
+                closeAuthModal();
+            }
+            if (event.target == searchModalElem) {
+                closeSearchModal();
+            }
+        }
+    </script>
+</body>
+</html>

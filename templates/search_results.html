@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Результаты поиска{% endblock %}
+
+{% block content %}
+<div class="catalog-page">
+    <h1 class="page-title">Результаты поиска: {{ query }}</h1>
+    
+    {% if results %}
+        <div class="catalog-grid">
+            {% for product in results %}
+            <div class="catalog-item">
+                <a href="{{ url_for('product', product_id=product.id) }}">
+                    <img src="{{ product.img }}" alt="{{ product.name }}">
+                </a>
+                <div class="item-info">
+                    <h3 class="item-name">{{ product.name }}</h3>
+                    <p class="item-price">{{ "{:,.0f}".format(product.price).replace(',', ' ') }} ₽</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-message">
+            <p>По запросу "{{ query }}" ничего не найдено</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Редактирование профиля{% endblock %}
+
+{% block content %}
+<div class="profile-page">
+    <div class="profile-container">
+        <div class="title-wrapper">
+            <h1 class="page-title">Настройки профиля</h1>
+        </div>
+        
+        <form method="POST" action="{{ url_for('profile_edit') }}" novalidate>
+            {{ form.hidden_tag() }}
+            <div class="form-group">
+                <input type="text" name="first_name" id="first_name" class="form-control" placeholder="Ваше имя" value="{{ current_user.first_name }}">
+            </div>
+            <div class="form-group">
+                <input type="text" name="last_name" id="last_name" class="form-control" placeholder="Фамилия" value="{{ current_user.last_name }}">
+            </div>
+            <div class="form-group">
+                <input type="email" name="email" id="email" class="form-control" placeholder="Почта" value="{{ current_user.email }}">
+            </div>
+            <div class="form-group">
+                <input type="tel" name="phone" id="phone" class="form-control" placeholder="Телефон" value="{{ current_user.phone }}">
+            </div>
+            
+            <!-- Забыли пароль? - просто текст, не кликабельный -->
+            <div class="forgot-password-wrapper">
+                <span class="forgot-password-text">Забыли пароль?</span>
+            </div>
+            
+            <div class="profile-buttons">
+                <a href="{{ url_for('profile') }}" class="btn-edit">Редактировать</a>
+                <button type="submit" class="btn-save">Сохранить</button>
+            </div>
+        </form>
+        
+        <div class="logout-section">
+            <a href="{{ url_for('logout') }}" class="btn-logout">Выйти</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

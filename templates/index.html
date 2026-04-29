@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+<div class="main-page">
+    <div class="main-grid">
+        <div class="model-col">
+            <img class="model-image" src="{{ url_for('static', filename='images/model.png') }}" alt="Model">
+        </div>
+        <div class="title-col">
+            <h1 class="brand-title">MERCATOR</h1>
+        </div>
+        <div class="collection-col">
+            <h2 class="new-collection">NEW COLLECTION</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="{{ url_for('static', filename='images/adidas футболка.png') }}" alt="Adidas T-shirt">
+                </div>
+                <div class="product-card">
+                    <img src="{{ url_for('static', filename='images/adidas зипка.png') }}" alt="Adidas Hoodie">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно авторизации -->
+<div id="authModal" class="modal{% if show_auth_modal %} show-modal{% endif %}">
+    <div class="modal-content">
+        <img src="{{ url_for('static', filename='images/Роза.png') }}" alt="Закрыть" class="modal-logo" onclick="closeAuthModal()">
+        
+        <div class="auth-tabs-modal">
+            <button class="auth-tab-modal{% if auth_tab == 'login' or not auth_tab %} active{% endif %}" onclick="switchAuthTab('login')">Вход</button>
+            <button class="auth-tab-modal{% if auth_tab == 'register' %} active{% endif %}" onclick="switchAuthTab('register')">Регистрация</button>
+        </div>
+        
+        <!-- Форма входа -->
+        <div id="loginForm" class="auth-form-modal{% if auth_tab == 'login' or not auth_tab %} active{% endif %}">
+            <form method="POST" action="{{ url_for('login') }}" novalidate>
+                <div class="form-group">
+                    <input type="email" name="email" class="form-control{% if login_form and login_form.email.errors %} is-invalid{% endif %}" placeholder="Email" value="{% if login_form %}{{ login_form.email.data or '' }}{% endif %}">
+                    {% if login_form and login_form.email.errors %}
+                        <div class="invalid-feedback">{{ login_form.email.errors[0] }}</div>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <input type="password" name="password" class="form-control{% if login_form and login_form.password.errors %} is-invalid{% endif %}" placeholder="Пароль">
+                    {% if login_form and login_form.password.errors %}
+                        <div class="invalid-feedback">{{ login_form.password.errors[0] }}</div>
+                    {% endif %}
+                </div>
+                <div class="forgot-password">
+                    <a href="javascript:void(0)">Забыли пароль?</a>
+                </div>
+                <button type="submit" class="btn-primary"><span>Вход</span></button>
+            </form>
+        </div>
+
+        <!-- Форма регистрации -->
+        <div id="registerForm" class="auth-form-modal{% if auth_tab == 'register' %} active{% endif %}">
+            <form method="POST" action="{{ url_for('register') }}" novalidate>
+                <div class="form-group">
+                    <input type="text" name="full_name" class="form-control{% if register_form and register_form.full_name.errors %} is-invalid{% endif %}" placeholder="Имя и Фамилия" value="{% if register_form %}{{ register_form.full_name.data or '' }}{% endif %}">
+                    {% if register_form and register_form.full_name.errors %}
+                        <div class="invalid-feedback">{{ register_form.full_name.errors[0] }}</div>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <input type="email" name="email" class="form-control{% if register_form and register_form.email.errors %} is-invalid{% endif %}" placeholder="Email" value="{% if register_form %}{{ register_form.email.data or '' }}{% endif %}">
+                    {% if register_form and register_form.email.errors %}
+                        <div class="invalid-feedback">{{ register_form.email.errors[0] }}</div>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <input type="password" name="password" class="form-control{% if register_form and register_form.password.errors %} is-invalid{% endif %}" placeholder="Пароль">
+                    {% if register_form and register_form.password.errors %}
+                        <div class="invalid-feedback">{{ register_form.password.errors[0] }}</div>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <input type="password" name="confirm_password" class="form-control{% if register_form and register_form.confirm_password.errors %} is-invalid{% endif %}" placeholder="Подтвердите пароль">
+                    {% if register_form and register_form.confirm_password.errors %}
+                        <div class="invalid-feedback">{{ register_form.confirm_password.errors[0] }}</div>
+                    {% endif %}
+                </div>
+                <button type="submit" class="btn-primary"><span>Зарегистрироваться</span></button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

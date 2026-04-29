@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+<div class="product-page">
+    <div class="product-container">
+        <h1 class="product-title">{{ product.name }}</h1>
+        
+        <div class="product-detail">
+            <div class="product-image">
+                <img src="{{ product.img }}" alt="{{ product.name }}">
+            </div>
+            <div class="product-info">
+                <p class="product-type">{{ product.type if product.type else 'Шерстяной свитер' }}</p>
+                <p class="product-price">{{ "{:,.0f}".format(product.price).replace(',', ' ') }} ₽</p>
+                
+                <form method="POST" action="{{ url_for('product', product_id=product.id) }}">
+                    <div class="product-size-row">
+                        <div class="size-selector">
+                            <span class="size-label">Размер (INT/RU):</span>
+                            <select name="size" id="size" class="size-dropdown">
+                                {% for size in product.sizes %}
+                                    <option value="{{ size }}">{{ size }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <a href="javascript:void(0)" class="size-chart">Таблица размеров</a>
+                    </div>
+                    
+                    
+                    <div class="product-description">
+                        <h3 class="description-title">Описание</h3>
+                        <p class="description-text">{{ product.description }}</p>
+                    </div>
+                    
+                    <div class="product-buttons">
+                        <button type="submit" name="submit_cart" class="product-cart-btn">Добавить в корзину</button>
+                        <div class="right-buttons">
+                            <button type="submit" name="submit_fast_buy" class="product-buy-btn">Быстрая покупка</button>
+                            <button type="submit" name="submit_favorite" class="product-fav-btn">Добавить в избранное</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
